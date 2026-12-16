@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+    <head>
+        <meta charset="utf-8"/>
+        <meta content="width=device-width,initial-scale=1" name="viewport"/>
+        <meta content="light dark" name="color-scheme"/>
+        <meta content="noindex,nofollow" name="robots"/>
+        <title>元旦联欢 · 采访报名</title>
+        <style>
+            :root {
+                color-scheme: light dark;
+                --bg: #f5f5f5;
+                --fg: #181818;
+                --muted: #646464;
+                --panel: #fff;
+                --line: #dedede;
+                --accent: #181818;
+                --on: #fff;
+            }
+
+            @media (prefers-color-scheme:dark) {
+                :root {
+                    --bg: #111;
+                    --fg: #eee;
+                    --muted: #aaa;
+                    --panel: #1b1b1b;
+                    --line: #393939;
+                    --accent: #eee;
+                    --on: #111;
+                }
+
+            }
+
+            * {
+                box-sizing: border-box;
+            }
+
+            body {
+                margin: 0;
+                background: var(--bg);
+                color: var(--fg);
+                font: 16px/1.65 system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;
+            }
+
+            main {
+                max-width: 560px;
+                margin: auto;
+                padding: 30px 18px 24px;
+            }
+
+            header {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                margin-bottom: 30px;
+            }
+
+            header a {
+                color: inherit;
+                text-decoration: none;
+            }
+
+            header a:hover {
+                text-decoration: underline;
+            }
+
+            header a:focus-visible {
+                outline: 2px solid #5985e8;
+                outline-offset: 4px;
+            }
+
+            header b {
+                font-size: 20px;
+                letter-spacing: -.6px;
+            }
+
+            small,.muted {
+                color: var(--muted);
+                font-size: 13px;
+            }
+
+            h1 {
+                font-size: 28px;
+                line-height: 1.3;
+                margin: 0 0 12px;
+                letter-spacing: -.7px;
+            }
+
+            p {
+                margin: 0 0 20px;
+            }
+
+            section {
+                background: var(--panel);
+                border: 1px solid var(--line);
+                border-radius: 16px;
+                padding: 22px;
+                margin: 18px 0;
+            }
+
+            label {
+                display: block;
+                font-size: 14px;
+                font-weight: 600;
+                margin: 0 0 7px;
+            }
+
+            input:not([type=checkbox]),select {
+                width: 100%;
+                font: inherit;
+                padding: 11px 12px;
+                border: 1px solid var(--line);
+                border-radius: 9px;
+                background: var(--bg);
+                color: var(--fg);
+                margin-bottom: 16px;
+            }
+
+            button {
+                font: inherit;
+                cursor: pointer;
+                border-radius: 9px;
+                border: 1px solid var(--line);
+                background: var(--panel);
+                color: var(--fg);
+                padding: 8px 13px;
+            }
+
+            button:disabled {
+                opacity: .5;
+                cursor: default;
+            }
+
+            button.primary {
+                background: var(--accent);
+                color: var(--on);
+                width: 100%;
+                border: 0;
+                padding: 12px;
+                font-weight: 600;
+            }
+
+            .consent {
+                display: flex;
+                gap: 9px;
+                align-items: flex-start;
+                font-weight: 400;
+                font-size: 13px;
+                color: var(--muted);
+                margin: 2px 0 16px;
+            }
+
+            .consent input {
+                margin-top: 5px;
+                flex-shrink: 0;
+            }
+
+            h2 {
+                font-size: 18px;
+                margin: 0;
+            }
+
+            .head {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                gap: 12px;
+            }
+
+            .head button {
+                font-size: 13px;
+            }
+
+            #list {
+                list-style: none;
+                padding: 0;
+                margin: 12px 0 0;
+            }
+
+            li {
+                display: flex;
+                align-items: center;
+                gap: 12px;
+                padding: 12px 0;
+                border-top: 1px solid var(--line);
+                overflow-wrap: anywhere;
+            }
+
+            .avatar {
+                width: 36px;
+                height: 36px;
+                border-radius: 50%;
+                background: var(--bg);
+                display: grid;
+                place-items: center;
+                flex-shrink: 0;
+            }
+
+            .details {
+                flex: 1;
+                min-width: 0;
+            }
+
+            .details small {
+                display: block;
+            }
+
+            .type {
+                font-size: 12px;
+                color: var(--muted);
+                text-align: right;
+            }
+
+            #status,#listStatus {
+                font-size: 13px;
+                margin: 12px 0 0;
+                overflow-wrap: anywhere;
+            }
+
+            footer {
+                text-align: center;
+                margin-top: 25px;
+            }
+
+            button:focus-visible,input:focus-visible,select:focus-visible {
+                outline: 2px solid #5985e8;
+                outline-offset: 2px;
+            }
+
+            [hidden] {
+                display: none !important;
+            }
+
+            dialog {
+                width: calc(100% - 36px);
+                max-width: 380px;
+                padding: 24px;
+                border: 1px solid var(--line);
+                border-radius: 16px;
+                background: var(--panel);
+                color: var(--fg);
+                box-shadow: 0 16px 60px #0003;
+            }
+
+            dialog::backdrop {
+                background: #0007;
+            }
+
+            dialog p {
+                white-space: pre-wrap;
+                overflow-wrap: anywhere;
+                margin: 0 0 24px;
+            }
+
+            .dialog-actions {
+                display: flex;
+                gap: 10px;
+                justify-content: flex-end;
+            }
+
+            .dialog-actions .primary {
+                width: auto;
+                padding: 8px 22px;
+            }
+        </style>
+    </head>
+    <body>
+        <main>
+            <header>
+                <a href="/">
+                    <b>Fishyra</b>
+                </a>
+                <small>2027 · 元旦联欢</small>
+            </header>
+            <h1>开场视频采访报名</h1>
+            <p class="muted">我们正在制作元旦联欢的开场视频，其中宁姐要求里面有一个采访同学们的环节。可能是对年度的总结，或者说祝福语，或者什么什么的...(其实我也不太清楚),反正就是对镜头说说话就行。凑个数也行...</p>
+            <section>
+                <form id="form">
+                    <label for="name">姓名</label>
+                    <input id="name" maxlength="20" name="name" placeholder="请输入姓名或昵称" required=""/>
+                    <label for="class">班级</label>
+                    <input id="class" maxlength="20" name="class" placeholder="例如：高一1班" required=""/>
+                    <label for="type">参与方式</label>
+                    <select id="type" name="type" required="">
+                        <option value="">请选择</option>
+                        <option>单人采访</option>
+                        <option>和朋友一起</option>
+                        <option>都可以</option>
+                    </select>
+                    <label class="consent">
+                        <input required="" type="checkbox"/>
+                        注意!我们拍的视频可能会把你的人像放到礼堂的大屏幕上。如果你做好心理准备，请在前面的方框里打勾
+                    </label>
+                    <button class="primary" id="submit" type="submit">提交报名</button>
+                    <p hidden="" id="status" role="status">
+                    </p>
+                </form>
+            </section>
+            <section>
+                <div class="head">
+                    <h2>
+                        已报名同学
+                        <small id="count">
+                        </small>
+                    </h2>
+                    <button id="refresh" type="button">刷新名单</button>
+                </div>
+                <p id="listStatus" role="status">正在加载…</p>
+                <ul id="list">
+                </ul>
+            </section>
+            <footer>
+                <small>元旦联欢临时活动</small>
+            </footer>
+        </main>
+        <dialog aria-describedby="confirmMessage" aria-label="确认报名" id="confirmDialog">
+            <!-- 在下方修改弹窗内容 -->
+            <p id="confirmMessage">一定一定要准确地填写你的姓名和班级!(我对你们的昵称一无所知...嗯对。）</p>
+            <form class="dialog-actions" method="dialog">
+                <button autofocus="" value="cancel">取消</button>
+                <button class="primary" value="confirm">确定</button>
+            </form>
+        </dialog>
+        <script>
+            'use strict';
+            const API = 'https://quickform.cn/api/n8d4ga1dat';
+            const $ = id => document.getElementById(id), form = $('form');
+            const types = ['单人采访', '和朋友一起', '都可以'];
+            let reading = false, sending = false, latest = [];
+            const confirmDialog = $('confirmDialog');
+
+            function confirmSignup() {
+                return new Promise(resolve => {
+                    confirmDialog.returnValue = 'cancel';
+                    confirmDialog.addEventListener('close', () => resolve(confirmDialog.returnValue === 'confirm'), { once: true });
+                    confirmDialog.showModal();
+                });
+            }
+
+            async function request(url, options = {}) {
+                const controller = new AbortController();
+                const timer = setTimeout(() => controller.abort(), 15000);
+                try {
+                    const r = await fetch(url, { ...options, signal: controller.signal, credentials: 'omit', cache: 'no-store' });
+                    const data = await r.json();
+                    if (!r.ok || data.success === false || data.status === 'error')
+                        throw new Error('接口返回错误（' + r.status + '）');
+                    return { data, status: r.status };
+                }
+                finally {
+                    clearTimeout(timer);
+                }
+            }
+
+            function render(rows, total, partial) {
+                latest = rows;
+                const list = $('list');
+                list.replaceChildren();
+                $('count').textContent = Number.isFinite(total) ? `（${total} 条）` : '';
+                for (const row of rows) {
+                    if (!row || typeof row.name !== 'string' || typeof row.class !== 'string' || !types.includes(row.type))
+                        continue;
+                    const li = document.createElement('li'), avatar = document.createElement('span'), details = document.createElement('div'), name = document.createElement('strong'), cls = document.createElement('small'), type = document.createElement('span');
+                    avatar.className = 'avatar';
+                    avatar.textContent = Array.from(row.name)[0] || '?';
+                    details.className = 'details';
+                    name.textContent = row.name;
+                    cls.textContent = row.class;
+                    type.className = 'type';
+                    type.textContent = row.type;
+                    details.append(name, cls);
+                    li.append(avatar, details, type);
+                    list.append(li);
+                }
+                $('listStatus').textContent = partial ? '完整名单暂不可用，目前仅显示最近的报名。' : list.children.length ? '' : '还没有同学报名，欢迎成为第一位！';
+                $('listStatus').hidden = !$('listStatus').textContent;
+            }
+
+            async function load() {
+                if (reading)
+                    return;
+                reading = true;
+                $('refresh').disabled = true;
+                try {
+                    let result, partial = false;
+                    try {
+                        result = await request(API + '/all');
+                        if (!Array.isArray(result.data.submissions))
+                            throw Error('格式错误');
+                    }
+                    catch (e) {
+                        result = await request(API);
+                        partial = true;
+                    }
+                    if (!Array.isArray(result.data.submissions))
+                        throw Error('格式错误');
+                    render(result.data.submissions, Number.isFinite(result.data.total_submissions) ? result.data.total_submissions : undefined, partial);
+                }
+                catch (e) {
+                    $('listStatus').hidden = false;
+                    $('listStatus').textContent = '暂时无法获取名单，请稍后刷新。已有显示可能不是最新。';
+                }
+                finally {
+                    reading = false;
+                    $('refresh').disabled = false;
+                }
+            }
+
+            form.addEventListener('submit', async (e) => {
+                e.preventDefault();
+                if (sending || confirmDialog.open)
+                    return;
+                const data = { name: $('name').value.trim(), class: $('class').value.trim(), type: $('type').value };
+                const status = $('status');
+                status.hidden = false;
+                if (!data.name || !data.class || !types.includes(data.type)) {
+                    status.textContent = '请完整填写报名信息。';
+                    return;
+                }
+                if (latest.some(x => x && x.name === data.name && x.class === data.class)) {
+                    status.textContent = '名单中已有相同姓名和班级的记录，请确认是否已报名。';
+                    return;
+                }
+                if (!await confirmSignup())
+                    return;
+                sending = true;
+                $('submit').disabled = true;
+                $('submit').textContent = '提交中…';
+                status.textContent = '正在发送，请勿重复提交。';
+                try {
+                    const r = await request(API, { method: 'POST', body: new URLSearchParams(data) });
+                    if (r.status === 202 || r.data.queued === true) {
+                        status.textContent = '服务器已接收请求，正在排队处理，请稍后刷新名单确认。';
+                    }
+                    else if (r.data.status === 'success' || r.data.success === true) {
+                        status.textContent = '报名成功！谢谢你的参与。';
+                    }
+                    else {
+                        throw Error('未确认成功');
+                    }
+                    form.reset();
+                    await load();
+                }
+                catch (e) {
+                    status.textContent = '未能确认报名成功，请先刷新名单或联系组织者确认，再尝试提交。';
+                }
+                finally {
+                    sending = false;
+                    $('submit').disabled = false;
+                    $('submit').textContent = '提交报名';
+                }
+            });
+            $('refresh').addEventListener('click', load);
+            load();
+            setInterval(() => {
+                if (!document.hidden && !sending)
+                    load();
+            }, 60000);
+        </script>
+    </body>
+</html>
