@@ -285,11 +285,11 @@
                         <option value="">请选择</option>
                         <option>单人采访</option>
                         <option>和朋友一起</option>
-                        <option>都可以</option>
+                        <option>采访别人</option>
                     </select>
                     <label class="consent">
                         <input required="" type="checkbox"/>
-                        注意!我们拍的视频可能会把你的人像放到礼堂的大屏幕上。如果你做好心理准备，请在前面的方框里打勾
+                        注意!我们拍的视频可能会把你的人像放到礼堂的大屏幕上。报名姓名（或昵称）、班级和参与方式也将在互联网公开展示。如果你同意，请在前面的方框里打勾
                     </label>
                     <button class="primary" id="submit" type="submit">提交报名</button>
                     <p hidden="" id="status" role="status">
@@ -352,14 +352,43 @@
                 }
             }
 
+            // 兼容旧选项及可能被包装的数据记录。
+            function normalizeRow(row) {
+                if (!row || typeof row !== 'object') {
+                    return null;
+                }
+
+                for (let record of [row, row.data, row.submission_data, row.form_data]) {
+                    if (typeof record === 'string') {
+                        try {
+                            record = JSON.parse(record);
+                        } catch {
+                            continue;
+                        }
+                    }
+
+                    if (!record || typeof record.name !== 'string' || typeof record.class !== 'string') {
+                        continue;
+                    }
+
+                    const name = record.name.trim();
+                    const cls = record.class.trim();
+                    const type = typeof record.type === 'string' ? record.type.trim() : '';
+
+                    if (name && cls && (types.includes(type) || type === '都可以')) {
+                        return { name, class: cls, type };
+                    }
+                }
+
+                return null;
+            }
+
             function render(rows, total, partial) {
-                latest = rows;
+                latest = rows.map(normalizeRow).filter(Boolean);
                 const list = $('list');
                 list.replaceChildren();
-                $('count').textContent = Number.isFinite(total) ? `（${total} 条）` : '';
-                for (const row of rows) {
-                    if (!row || typeof row.name !== 'string' || typeof row.class !== 'string' || !types.includes(row.type))
-                        continue;
+                $('count').textContent = `（${latest.length} 人${partial ? ' · 最近记录' : ''}）`;
+                for (const row of latest) {
                     const li = document.createElement('li'), avatar = document.createElement('span'), details = document.createElement('div'), name = document.createElement('strong'), cls = document.createElement('small'), type = document.createElement('span');
                     avatar.className = 'avatar';
                     avatar.textContent = Array.from(row.name)[0] || '?';
@@ -372,7 +401,16 @@
                     li.append(avatar, details, type);
                     list.append(li);
                 }
-                $('listStatus').textContent = partial ? '完整名单暂不可用，目前仅显示最近的报名。' : list.children.length ? '' : '还没有同学报名，欢迎成为第一位！';
+                const notices = [];
+                if (partial) {
+                    notices.push('完整名单暂不可用，目前仅显示最近的报名。');
+                }
+                if (rows.length > latest.length || (!partial && Number.isFinite(total) && total > rows.length)) {
+                    notices.push('部分报名记录格式异常或未返回，暂无法显示。');
+                } else if (!latest.length && !partial) {
+                    notices.push('还没有同学报名，欢迎成为第一位！');
+                }
+                $('listStatus').textContent = notices.join(' ');
                 $('listStatus').hidden = !$('listStatus').textContent;
             }
 
